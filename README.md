@@ -153,7 +153,7 @@ Open `landing/config.js` in any text editor and replace the `PLACEHOLDER_...` va
 
 ```js
 window.TOKENLEDGER_CONFIG = {
-  buyPro: "https://your-store.com/tokenledger-pro",  // your Gumroad/Lemon Squeezy page
+  buyPro: "https://your-store.com/tokenledger-pro",  // your Gumroad page
   buyFree: "https://github.com/you/token-ledger",   // free download
   github: "https://github.com/you/token-ledger",
   demoVideo: "https://youtu.be/your-video-id",      // optional
@@ -165,7 +165,7 @@ Save, refresh the page, and the buttons now go to your links. **You don’t need
 
 ### 3. Create the payment product
 
-1. Make a free account on **Gumroad** or **Lemon Squeezy**.
+1. Make a free account on **Gumroad** (works from Morocco — no Stripe needed; payouts arrive in MAD to your bank).
 2. Add a product: name “TokenLedger Pro”, price **$49 one-time**.
 3. Copy the product URL into `buyPro` in `config.js`.
 4. Generate **your own** keys and give them to buyers (see below).

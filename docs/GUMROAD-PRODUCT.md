@@ -1,4 +1,6 @@
-# Gumroad / Lemon Squeezy product listing
+# Gumroad product listing
+
+> **Selling from Morocco?** You do **not** need Stripe. Gumroad is the merchant of record: it accepts cards, handles taxes, and pays you out to a Moroccan bank account in MAD (listed in Gumroad's own payout help). Lemon Squeezy is the opposite — it closed new store signups and stops processing payments on **31 March 2027**. Don't build on Lemon Squeezy.
 
 Everything below is ready to copy into your store. Replace `[YOUR LINK]` and `[YOUR EMAIL]`.
 

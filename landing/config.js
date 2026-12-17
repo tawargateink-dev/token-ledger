@@ -4,7 +4,7 @@
  * No code changes needed anywhere else.
  */
 window.TOKENLEDGER_CONFIG = {
-  // Your product page from Lemon Squeezy, Gumroad, or Payhip.
+  // Your Gumroad product page (works from Morocco, no Stripe needed).
   buyPro: "PLACEHOLDER_BUY_PRO_URL",
 
   // Free download: your GitHub repo URL, or a ZIP on Gumroad with price $0.
