@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Pricing settings{% endblock %}
+{% block content %}
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Pricing settings</h2>
+    <span>USD per 1,000,000 tokens</span>
+  </div>
+  <p class="note">
+    Model names are matched exactly first, then by prefix. Leave a cache field blank to use the default
+    (cache write = 1.25 × input, cache read = 0.1 × input).
+  </p>
+
+  <form method="post" action="{{ url_for('settings') }}">
+    <table class="pricing-table">
+      <thead>
+        <tr>
+          <th>Model name</th>
+          <th class="num">Input / M</th>
+          <th class="num">Output / M</th>
+          <th class="num">Cache write / M</th>
+          <th class="num">Cache read / M</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for name, entry in pricing.items() %}
+        <tr>
+          <td><input type="hidden" name="model__{{ loop.index0 }}" value="{{ name }}">
+              <span class="mono">{{ name }}</span></td>
+          <td><input type="number" step="0.0001" min="0" name="input__{{ loop.index0 }}" value="{{ entry.get('input', 0)|round(4) }}"></td>
+          <td><input type="number" step="0.0001" min="0" name="output__{{ loop.index0 }}" value="{{ entry.get('output', 0)|round(4) }}"></td>
+          <td><input type="number" step="0.0001" min="0" name="cache_write__{{ loop.index0 }}" value="{{ entry.get('cache_write', '')|round(4) if 'cache_write' in entry else '' }}" placeholder="auto"></td>
+          <td><input type="number" step="0.0001" min="0" name="cache_read__{{ loop.index0 }}" value="{{ entry.get('cache_read', '')|round(4) if 'cache_read' in entry else '' }}" placeholder="auto"></td>
+          <td><a class="mini" href="{{ url_for('settings') }}#add">—</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="add-row" id="add">
+      <h3>Add a custom model</h3>
+      <div class="add-grid">
+        <input type="text" name="new_model" placeholder="model name, e.g. my-private-model">
+        <input type="number" step="0.0001" min="0" name="new_input" placeholder="input / M">
+        <input type="number" step="0.0001" min="0" name="new_output" placeholder="output / M">
+        <input type="number" step="0.0001" min="0" name="new_cache_write" placeholder="cache write (optional)">
+        <input type="number" step="0.0001" min="0" name="new_cache_read" placeholder="cache read (optional)">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" name="action" value="save">Save pricing</button>
+      <button type="submit" name="action" value="reset" class="secondary" formaction="{{ url_for('settings_reset') }}">Reset to built-in rates</button>
+      <a class="ghost" href="{{ url_for('index') }}">Back to dashboard</a>
+    </div>
+  </form>
+</section>
+
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+{% if not setup_done %}
+  <div class="flash success banner">
+    First time here? <a href="{{ url_for('setup') }}">Finish the 1-minute setup</a> to pick your log folder and budget.
+  </div>
+{% endif %}
+
+<nav class="range">
+  <span>Window</span>
+  {% for value in [7, 30, 90, 365] %}
+    <a class="{{ 'active' if days == value else '' }}" href="{{ url_for('index', days=value) }}">{{ value }}d</a>
+  {% endfor %}
+</nav>
+
+<section class="cards">
+  <article class="card accent">
+    <span class="label">Estimated spend</span>
+    <strong class="value">${{ '%.4f'|format(stats.cost) }}</strong>
+    <span class="hint">{{ stats.requests }} billed requests</span>
+  </article>
+  <article class="card">
+    <span class="label">Total tokens</span>
+    <strong class="value">{{ '{:,}'.format(stats.total_tokens) }}</strong>
+    <span class="hint">{{ '{:,}'.format(stats.input_tokens) }} in · {{ '{:,}'.format(stats.output_tokens) }} out</span>
+  </article>
+  <article class="card">
+    <span class="label">Cache hit rate</span>
+    <strong class="value">{{ stats.cache_hit_rate }}%</strong>
+    <span class="hint">{{ '{:,}'.format(stats.cache_read_tokens) }} cached prompt tokens</span>
+  </article>
+  <article class="card">
+    <span class="label">Sources</span>
+    <strong class="value">{{ sources|length }}</strong>
+    <span class="hint">{{ sources|join(', ') if sources else 'no data yet' }}</span>
+  </article>
+</section>
+
+<section class="grid">
+  <article class="panel wide">
+    <div class="panel-head">
+      <h2>Daily spend</h2>
+      <span>last {{ days }} days · USD</span>
+    </div>
+    <div class="chart">
+      {% for day in series %}
+        <div class="bar-col" title="{{ day.day }}: ${{ '%.4f'|format(day.cost) }} · {{ day.requests }} requests">
+          <div class="bar" style="height: {{ day.height|round(1) }}%"></div>
+          {% if loop.index % tick_every == 0 %}
+            <span class="tick">{{ day.label }}</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="panel">
+    <div class="panel-head">
+      <h2>Budget</h2>
+      <span>rolling 30 days</span>
+    </div>
+    {% if budget.budget > 0 %}
+      <div class="budget-amount">${{ '%.2f'|format(budget.spent) }} <span>/ ${{ '%.2f'|format(budget.budget) }}</span></div>
+      <div class="progress"><div class="fill {{ 'over' if budget.over else '' }}" style="width: {{ budget.percent }}%"></div></div>
+      <p class="budget-note {{ 'danger' if budget.over else '' }}">
+        {{ 'Over budget by $%.2f'|format(budget.spent - budget.budget) if budget.over else '$%.2f remaining'|format(budget.remaining) }}
+      </p>
+    {% else %}
+      <p class="empty">No budget set yet. <a href="{{ url_for('setup') }}">Add one in setup.</a></p>
+    {% endif %}
+    <form method="post" action="{{ url_for('set_budget') }}" class="inline-form">
+      <input type="number" step="0.01" min="0" name="amount" placeholder="Monthly budget $" required>
+      <button type="submit">Set</button>
+    </form>
+  </article>
+</section>
+
+<section class="grid">
+  <article class="panel">
+    <div class="panel-head"><h2>By model</h2><span>cost · calls</span></div>
+    <table>
+      <thead><tr><th>Model</th><th class="num">Cost</th><th class="num">Calls</th></tr></thead>
+      <tbody>
+      {% for item in by_model[:12] %}
+        <tr><td class="mono">{{ item.name }}</td><td class="num">${{ '%.4f'|format(item.cost) }}</td><td class="num">{{ item.requests }}</td></tr>
+      {% else %}
+        <tr><td colspan="3" class="empty">Nothing imported yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article class="panel">
+    <div class="panel-head"><h2>By project</h2><span>cost · calls</span></div>
+    <table>
+      <thead><tr><th>Project</th><th class="num">Cost</th><th class="num">Calls</th></tr></thead>
+      <tbody>
+      {% for item in by_project[:12] %}
+        <tr><td>{{ item.name }}</td><td class="num">${{ '%.4f'|format(item.cost) }}</td><td class="num">{{ item.requests }}</td></tr>
+      {% else %}
+        <tr><td colspan="3" class="empty">Nothing imported yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Recent activity</h2><span>{{ recent|length }} latest rows</span></div>
+  <table>
+    <thead><tr><th>Time</th><th>Source</th><th>Project</th><th>Model</th><th class="num">Tokens</th><th class="num">Cost</th></tr></thead>
+    <tbody>
+    {% for row in recent %}
+      <tr>
+        <td class="mono">{{ row.ts[:19]|replace('T', ' ') }}</td>
+        <td>{{ row.source }}</td>
+        <td>{{ row.project }}</td>
+        <td class="mono">{{ row.model }}</td>
+        <td class="num">{{ '{:,}'.format(row.input_tokens + row.output_tokens + row.cache_write_tokens + row.cache_read_tokens) }}</td>
+        <td class="num">${{ '%.5f'|format(row.cost) }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="empty">Import a transcript to get started.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="panel pro-strip">
+  <div class="panel-head"><h2>Reports &amp; forecast</h2><span>{{ 'Pro active' if pro else 'Free preview' }}</span></div>
+  <div class="pro-grid">
+    <div>
+      <h3>PDF report</h3>
+      <p class="hint">Share spend by model and project with your team or clients.</p>
+      <a class="ghost" href="{{ url_for('report_pdf') }}">↓ Download PDF</a>
+    </div>
+    <div>
+      <h3>Month-end forecast</h3>
+      {% if pro and forecast_data %}
+        <p class="hint">
+          At ${{ '%.4f'|format(forecast_data.average_daily) }}/day you'll spend about
+          ${{ '%.2f'|format(forecast_data.projected) }} this month.
+          {% if forecast_data.days_left is not none %}
+            Budget lasts about {{ forecast_data.days_left }} more days.
+          {% endif %}
+        </p>
+      {% else %}
+        <p class="hint locked">🔒 Unlock the forecast and full PDF with Pro.</p>
+      {% endif %}
+    </div>
+    {% if not pro %}
+      <a class="upgrade" href="{{ url_for('pro') }}">Unlock Pro →</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="panel setup">
+  <div class="panel-head"><h2>Import data</h2><span>Claude Code JSONL, generic JSONL, CSV</span></div>
+  <form method="post" action="{{ url_for('scan') }}" class="scan-form">
+    <textarea name="path" rows="2" placeholder="One path per line (leave blank to scan ~/.claude/projects)"></textarea>
+    <button type="submit">Scan &amp; import</button>
+  </form>
+  <p class="note">
+    Prices can be edited on the <a href="{{ url_for('settings') }}">Pricing page</a>. Unknown models use a fallback rate and are counted in the estimated rows.
+    {% if stats.estimated_rows %}<strong>{{ stats.estimated_rows }} rows in this window use fallback pricing.</strong>{% endif %}
+  </p>
+</section>
+
+{% endblock %}

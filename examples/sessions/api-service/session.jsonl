@@ -1,0 +1,4 @@
+{"timestamp":"2026-12-14T14:33:09.700Z","type":"assistant","message":{"id":"msg_01C","model":"claude-haiku-4-5-20251001","usage":{"input_tokens":45000,"output_tokens":3200,"cache_creation_input_tokens":1200,"cache_read_input_tokens":0}}}
+{"timestamp":"2026-12-15T08:41:52.310Z","type":"assistant","message":{"id":"msg_02B","model":"claude-opus-4-1-20250805","usage":{"input_tokens":8200,"output_tokens":5400,"cache_creation_input_tokens":15000,"cache_read_input_tokens":90000}}}
+{"timestamp":"2026-12-16T13:45:30.220Z","type":"assistant","message":{"id":"msg_03B","model":"claude-haiku-4-5-20251001","usage":{"input_tokens":61000,"output_tokens":5200,"cache_creation_input_tokens":0,"cache_read_input_tokens":12000}}}
+{"timestamp":"2026-12-17T07:30:44.070Z","type":"assistant","message":{"id":"msg_04B","model":"claude-opus-4-1-20250805","usage":{"input_tokens":12200,"output_tokens":8200,"cache_creation_input_tokens":21000,"cache_read_input_tokens":130000}}}

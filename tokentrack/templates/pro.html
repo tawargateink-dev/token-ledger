@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Pro settings{% endblock %}
+{% block content %}
+
+<section class="panel setup-panel">
+  <div class="panel-head">
+    <h2>Pro settings</h2>
+    <span>{{ 'Pro is active' if pro else 'Free plan' }}</span>
+  </div>
+
+  <div class="flash {{ 'success' if pro else 'error' }} banner">
+    {% if pro %}
+      Pro is unlocked. Full PDF reports, budget alerts, and forecasts are active.
+    {% else %}
+      You are on the Free plan. Paste a Pro license key below to unlock full reports and alerts.
+    {% endif %}
+  </div>
+
+  <form method="post" action="{{ url_for('pro') }}">
+    <div class="step">
+      <span class="step-num">1</span>
+      <div class="step-body">
+        <h3>License key</h3>
+        <p>Bought on Gumroad or Lemon Squeezy? Paste the key here.</p>
+        <input type="text" name="license_key" value="{{ config.license_key }}" placeholder="TL-PRO-...">
+        {% if key_status %}<span class="hint">Current key: {{ key_status }}</span>{% endif %}
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">2</span>
+      <div class="step-body">
+        <h3>Budget alerts</h3>
+        <p>Get a message when you pass the warning percentage or go over budget.</p>
+        <div class="add-grid">
+          <select name="alert_channel">
+            <option value="none" {{ 'selected' if config.alert_channel == 'none' or not config.alert_channel }}>Off</option>
+            <option value="slack" {{ 'selected' if config.alert_channel == 'slack' }}>Slack webhook</option>
+            <option value="email" {{ 'selected' if config.alert_channel == 'email' }}>Email (SMTP)</option>
+          </select>
+          <input type="text" name="alert_target" value="{{ config.alert_target }}" placeholder="Webhook URL or email address">
+          <input type="number" name="alert_threshold" min="1" max="100" value="{{ config.alert_threshold or 80 }}" placeholder="Warn at %">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">3</span>
+      <div class="step-body">
+        <h3>Email details <span class="hint">(only if you chose Email)</span></h3>
+        <p>Stored locally on this machine only.</p>
+        <div class="add-grid">
+          <input type="text" name="smtp_host" value="{{ config.smtp_host }}" placeholder="SMTP host">
+          <input type="number" name="smtp_port" value="{{ config.smtp_port or 587 }}" placeholder="Port">
+          <input type="text" name="smtp_user" value="{{ config.smtp_user }}" placeholder="SMTP user">
+          <input type="password" name="smtp_password" value="{{ config.smtp_password }}" placeholder="SMTP password">
+          <input type="text" name="smtp_from" value="{{ config.smtp_from }}" placeholder="From address">
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" name="save" value="1">Save settings</button>
+      <button type="submit" name="test_alert" value="1" class="secondary">Send test alert</button>
+      <a class="ghost" href="{{ url_for('report_pdf') }}">Preview PDF report</a>
+    </div>
+  </form>
+</section>
+
+{% endblock %}

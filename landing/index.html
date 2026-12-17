@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TokenLedger — Know what your AI coding agents cost</title>
+  <meta name="description" content="Local-first cost tracker for Claude Code and other AI coding agents. See spend by model, project, and day. No data leaves your machine.">
+  <meta property="og:title" content="TokenLedger — Know what your AI coding agents cost">
+  <meta property="og:description" content="Local-first cost tracker for AI coding agents. Free core, one-time Pro upgrade.">
+  <meta property="og:image" content="assets/01-dashboard.jpeg">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <a class="brand" href="#top"><span class="mark">TL</span> TokenLedger</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-small primary" data-buy="pro">Get Pro</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">LOCAL-FIRST · WORKS OFFLINE</span>
+      <h1>Stop guessing what your AI coding agents cost.</h1>
+      <p class="lead">
+        TokenLedger reads your Claude Code logs and shows exactly where your tokens and dollars go —
+        by model, by project, by day. Everything stays on your machine.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" data-buy="pro">Get Pro — $49 once</a>
+        <a class="btn ghost" data-buy="free">Try the free version</a>
+      </div>
+      <p class="micro">One-time payment. No subscription. Free core stays free forever.</p>
+      <div class="trust">
+        <span>Works with</span>
+        <strong>Claude Code</strong><strong>Codex CLI</strong><strong>OpenCode</strong><strong>Gemini</strong><strong>CSV exports</strong>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="assets/01-dashboard.jpeg" alt="TokenLedger dashboard showing daily spend and cost by model">
+      <span class="art-note">The actual dashboard — not a mockup.</span>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-head">
+      <span class="eyebrow">WHAT YOU GET</span>
+      <h2>Everything you need to keep agent spend under control</h2>
+      <p>Built for solo developers and small teams who use AI coding tools every day.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature">
+        <span class="icon teal">$</span>
+        <h3>Real cost, not guesses</h3>
+        <p>Reads usage from your transcripts and calculates spend with editable per-model rates.</p>
+      </article>
+      <article class="feature">
+        <span class="icon purple">▦</span>
+        <h3>Break it down</h3>
+        <p>See which model, project, or source is eating your budget — with a daily chart.</p>
+      </article>
+      <article class="feature">
+        <span class="icon amber">◷</span>
+        <h3>Cache awareness</h3>
+        <p>Counts cached prompt tokens separately, so your numbers match how providers bill.</p>
+      </article>
+      <article class="feature">
+        <span class="icon teal">✓</span>
+        <h3>1-minute setup</h3>
+        <p>Pick a folder, set a budget, and import. No config files, no terminal required.</p>
+      </article>
+      <article class="feature">
+        <span class="icon purple">↗</span>
+        <h3>Alerts that don’t spam</h3>
+        <p>Pro sends one Slack or email warning when you pass your threshold — and one when you go over.</p>
+      </article>
+      <article class="feature">
+        <span class="icon amber">↓</span>
+        <h3>Reports you can share</h3>
+        <p>Pro exports a clean PDF report for your team, clients, or monthly review.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section alt" id="how">
+    <div class="section-head">
+      <span class="eyebrow">THREE STEPS</span>
+      <h2>From zero to a cost dashboard in a minute</h2>
+    </div>
+    <div class="steps">
+      <article class="step-copy">
+        <span class="step-num">1</span>
+        <h3>Point it at your logs</h3>
+        <p>The setup wizard finds your Claude Code transcripts, or you can paste any folder. No account needed.</p>
+        <img src="assets/02-setup.jpeg" alt="TokenLedger setup wizard">
+      </article>
+      <article class="step-copy">
+        <span class="step-num">2</span>
+        <h3>Check or edit pricing</h3>
+        <p>Rates come preloaded. Change any model in the browser if your provider differs. Unknown models are flagged.</p>
+        <img src="assets/03-settings.jpeg" alt="TokenLedger pricing settings page">
+      </article>
+      <article class="step-copy">
+        <span class="step-num">3</span>
+        <h3>Unlock Pro when you’re ready</h3>
+        <p>Paste your license key. Full PDF reports, alerts, and forecasts turn on instantly — still on your machine.</p>
+        <img src="assets/04-pro.jpeg" alt="TokenLedger Pro settings page">
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <span class="eyebrow">SIMPLE PRICING</span>
+      <h2>Start free. Upgrade once when you need more.</h2>
+      <p>No monthly bill. No seat counts. No data uploaded anywhere.</p>
+    </div>
+    <div class="price-grid">
+      <article class="price-card">
+        <h3>Free</h3>
+        <div class="price">$0<span>forever</span></div>
+        <p>For trying it out and for light personal use.</p>
+        <a class="btn ghost wide" data-buy="free">Download free</a>
+        <ul>
+          <li>Local dashboard + CLI</li>
+          <li>Editable model pricing</li>
+          <li>CSV export</li>
+          <li>PDF preview</li>
+          <li>Monthly budget bar</li>
+        </ul>
+      </article>
+
+      <article class="price-card featured">
+        <span class="badge">BEST VALUE</span>
+        <h3>Pro</h3>
+        <div class="price">$49<span>one time</span></div>
+        <p>For people who use AI agents every day and want the full picture.</p>
+        <a class="btn primary wide" data-buy="pro">Get Pro — $49</a>
+        <ul>
+          <li>Everything in Free</li>
+          <li>Full PDF reports</li>
+          <li>Slack &amp; email budget alerts</li>
+          <li>Month-end forecast</li>
+          <li>12 months of updates</li>
+        </ul>
+      </article>
+    </div>
+    <p class="micro center">Payments handled securely by Lemon Squeezy / Gumroad. You receive a license key by email.</p>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="section-head">
+      <span class="eyebrow">QUESTIONS</span>
+      <h2>Good things to know</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Does it send my code or logs anywhere?</summary>
+        <p>No. TokenLedger runs entirely on your computer. There is no account, no upload, and no telemetry.</p>
+      </details>
+      <details>
+        <summary>Which agents does it read?</summary>
+        <p>Claude Code transcripts out of the box. It also parses generic JSONL and CSV, so you can import other agents or provider exports.</p>
+      </details>
+      <details>
+        <summary>Are the cost numbers exact?</summary>
+        <p>They are estimates based on pricing rates you can edit. They are great for tracking trends and budgets; always use your provider invoice for billing.</p>
+      </details>
+      <details>
+        <summary>Do I need a subscription?</summary>
+        <p>No. Pro is a one-time $49 license. Free stays free. Updates are included for 12 months, and you keep the software forever.</p>
+      </details>
+      <details>
+        <summary>What if I don’t like it?</summary>
+        <p>Contact us at the support email below within 14 days for a refund. The free version keeps working either way.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <h2>Know what your agents cost before the bill surprises you.</h2>
+    <p>One download. One minute. No account.</p>
+    <div class="cta-row">
+      <a class="btn primary" data-buy="pro">Get Pro — $49</a>
+      <a class="btn ghost" data-buy="free">Start free</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <strong>TokenLedger</strong>
+    <span>Local-first cost tracking for AI coding agents.</span>
+  </div>
+  <nav>
+    <a data-link="github" href="#">Source code</a>
+    <a data-link="email" href="#">Support</a>
+    <a href="#top">Back to top</a>
+  </nav>
+  <small>MIT licensed core. Built for people who ship with AI.</small>
+</footer>
+
+<script>
+(function () {
+  var config = window.TOKENLEDGER_CONFIG || {};
+  var keys = { pro: 'buyPro', free: 'buyFree' };
+
+  function isPlaceholder(value) {
+    return !value || value.indexOf('PLACEHOLDER') === 0;
+  }
+
+  document.querySelectorAll('[data-buy]').forEach(function (element) {
+    var value = config[keys[element.dataset.buy]];
+    if (isPlaceholder(value)) {
+      element.setAttribute('href', '#');
+      element.setAttribute('title', 'Set your URL in config.js');
+      element.addEventListener('click', function (event) {
+        event.preventDefault();
+        alert('Set your real link in landing/config.js first.');
+      });
+    } else {
+      element.setAttribute('href', value);
+    }
+  });
+
+  document.querySelectorAll('[data-link]').forEach(function (element) {
+    var value = config[element.dataset.link];
+    if (!isPlaceholder(value)) {
+      element.setAttribute('href', value);
+    }
+    if (element.dataset.link === 'email' && !isPlaceholder(value)) {
+      element.setAttribute('href', 'mailto:' + value);
+    }
+  });
+})();
+</script>
+</body>
+</html>

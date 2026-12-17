@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.sqlite3
+*.csv
+tokenledger-keys.csv
+*.log
+.env
+.env.*
+.DS_Store

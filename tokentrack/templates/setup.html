@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Setup{% endblock %}
+{% block content %}
+
+<section class="panel setup-panel">
+  <div class="panel-head">
+    <h2>First-time setup</h2>
+    <span>about 1 minute</span>
+  </div>
+
+  {% if not setup_done %}
+    <div class="flash success banner">Welcome! Fill these three things in once and TokenLedger will do the rest.</div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('setup') }}">
+    <div class="step">
+      <span class="step-num">1</span>
+      <div class="step-body">
+        <h3>Where are your agent logs?</h3>
+        <p>One folder or file per line. Leave blank to use the Claude default folder.</p>
+        <textarea name="path" rows="3" placeholder="~/.claude/projects">{{ default_path }}</textarea>
+        <div class="chips">
+          <button type="button" class="chip" onclick="this.form.path.value='{{ default_path }}'">Use Claude default</button>
+          <button type="button" class="chip" onclick="this.form.path.value='examples/sessions'">Use sample data</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">2</span>
+      <div class="step-body">
+        <h3>Monthly budget</h3>
+        <p>We’ll show a progress bar and warn you when you get close.</p>
+        <input type="number" step="1" min="0" name="budget" value="{{ current_budget }}" placeholder="e.g. 50">
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">3</span>
+      <div class="step-body">
+        <h3>Which agent are you tracking?</h3>
+        <p>“Auto detect” is fine for most people.</p>
+        <select name="source">
+          <option value="">Auto detect</option>
+          <option value="claude-code">Claude Code</option>
+          <option value="opencode">OpenCode</option>
+          <option value="codex">Codex CLI</option>
+          <option value="generic">Other / CSV</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Finish setup &amp; import</button>
+      <button type="submit" name="skip" value="1" class="secondary" formaction="{{ url_for('setup_skip') }}">Skip for now</button>
+    </div>
+  </form>
+</section>
+
+{% endblock %}
