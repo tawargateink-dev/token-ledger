@@ -6,7 +6,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and ver
 
 ## [Unreleased]
 
-Nothing yet. Ideas: cost per git branch/task, self-hosted model "compute cost" mode, provider invoice import, cloud sync.
+- Added a manual-payment order page (`landing/order.html`) as a fallback for customers who can't pay by card: PayPal, bank transfer, Cash Plus/Wafacash, and USDT, with one-click payment-proof email/WhatsApp.
+- Switched all store copy to Gumroad only: Morocco is supported with MAD bank payouts and no Stripe is needed; Lemon Squeezy is closing.
+- Made the site's “Get Pro” buttons fall back to the order page until a Gumroad URL is set.
+
+Ideas: cost per git branch/task, self-hosted model "compute cost" mode, provider invoice import, cloud sync.
 
 ## [0.1.0] - 2026-12-17
 

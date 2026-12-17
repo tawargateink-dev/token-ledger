@@ -145,7 +145,7 @@ cd landing
 python3 -m http.server 8899
 ```
 
-Open <http://127.0.0.1:8899>. Click around. Every “Get Pro” button currently shows a warning — that’s on purpose, because your links aren’t set yet.
+Open <http://127.0.0.1:8899>. Click around. Until you set `buyPro`, every “Get Pro” button leads to the manual order page, so nothing is a dead link.
 
 ### 2. Set your links (edit ONE file)
 
@@ -157,7 +157,13 @@ window.TOKENLEDGER_CONFIG = {
   buyFree: "https://github.com/you/token-ledger",   // free download
   github: "https://github.com/you/token-ledger",
   demoVideo: "https://youtu.be/your-video-id",      // optional
-  email: "you@example.com"
+  email: "you@example.com",
+  manualOrder: "order.html",                        // fallback page
+  manual: {                                         // optional, fill only what you accept
+    paypal: "you@paypal.example",
+    bankName: "Your bank", bankAccount: "…", bankRib: "…",
+    cashPlus: "06…", usdt: "TQ…", whatsapp: "+2126…"
+  }
 };
 ```
 
@@ -182,6 +188,14 @@ Save, refresh the page, and the buttons now go to your links. **You don’t need
 > Always use the **same secret** when generating keys. A key made with a different secret won't unlock.
 
 The full store listing copy and key-delivery details are in `docs/GUMROAD-PRODUCT.md`.
+
+#### Manual payment fallback (Morocco / no card)
+
+`landing/order.html` is a ready-made order page for people who can't pay by card. It lists only the methods you actually fill in — PayPal, bank transfer, Cash Plus/Wafacash, USDT — and hides the rest automatically. It also creates pre-filled email and WhatsApp messages so buyers can send payment proof in one click.
+
+- Until `buyPro` is set, the site's “Get Pro” buttons go to this page.
+- Once `buyPro` is set, Gumroad becomes the main button and this page stays linked from the pricing section and FAQ.
+- You still email the same `TL-PRO-...` key by hand. This is slower than Gumroad but costs nothing to set up.
 
 ### 4. Put the page online (free)
 
