@@ -4,6 +4,11 @@
 
 Built as the MVP of digital product idea #3: *AI coding cost & token tracker*.
 
+### Live links
+
+- **Source code:** <https://github.com/tawargateink-dev/token-ledger>
+- **Website:** <https://token-ledger-tau.vercel.app>
+
 ## What it does
 
 - Parses Claude Code JSONL transcripts (`~/.claude/projects/...`), generic JSONL, and CSV exports
@@ -282,7 +287,13 @@ github: "https://github.com/tawargateink-dev/token-ledger",
 buyPro: "https://your-store.com/tokenledger-pro",
 ```
 
-Then commit and push again — Vercel rebuilds automatically:
+Then commit and push again, and redeploy the site:
+
+```bash
+vercel --prod --yes
+```
+
+> The Vercel project is already linked locally (`.vercel/project.json`). To make pushes deploy *automatically*, add a GitHub Login Connection at <https://vercel.com/account/settings> and run `vercel git connect`. Until then, the one command above is all it takes.
 
 ```bash
 git add landing/config.js
